@@ -618,6 +618,9 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         // Initialize the API Key Input
         const vegasApiKeyInput = document.getElementById('vegas-api-key');
@@ -639,10 +642,10 @@
             messagingSenderId: "943834106696",
             appId: "1:943834106696:web:24169c1adf1d83a815017d"
         };
-
+        
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        let cloudDocRef = null;
+        const auth = getAuth(app);
 
         const sfx = {
             shuffle: new Audio('snd_shuffle.mp3'), deal: new Audio('snd_deal.mp3'),
