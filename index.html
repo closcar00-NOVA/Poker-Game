@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VEGAS PRO - Cyber Edition</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500;600&family=Nunito:wght@400;600&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500;600;700&family=Nunito:wght@400;600&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pokersolver/2.1.4/pokersolver.min.js"></script>
     <style>
         :root { 
@@ -71,6 +71,7 @@
             box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
         }
 
+        /* TOP-LEFT ADMIN CONTROLS */
         #rebuy-toggle {
             position: fixed; top: 20px; left: 20px; z-index: 1000;
             background: rgba(0,0,0,0.6); border: 1px solid var(--neon-gold); border-radius: 4px;
@@ -80,23 +81,14 @@
         }
         #rebuy-toggle:hover { box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); background: rgba(255, 215, 0, 0.1); }
 
-        #buyin-toggle {
+        #setup-toggle {
             position: fixed; top: 65px; left: 20px; z-index: 1000;
-            background: rgba(0,0,0,0.6); border: 1px solid var(--neon-green); border-radius: 4px;
-            padding: 6px 12px; font-family: 'Rajdhani', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px;
-            color: var(--neon-green); cursor: pointer; backdrop-filter: blur(5px); transition: 0.2s;
-            display: none;
-        }
-        #buyin-toggle:hover { box-shadow: 0 0 15px rgba(0, 255, 102, 0.3); background: rgba(0, 255, 102, 0.1); }
-
-        #stakes-toggle {
-            position: fixed; top: 110px; left: 20px; z-index: 1000;
             background: rgba(0,0,0,0.6); border: 1px solid var(--neon-cyan); border-radius: 4px;
             padding: 6px 12px; font-family: 'Rajdhani', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px;
             color: var(--neon-cyan); cursor: pointer; backdrop-filter: blur(5px); transition: 0.2s;
             display: none;
         }
-        #stakes-toggle:hover { box-shadow: 0 0 15px rgba(0, 243, 255, 0.3); background: rgba(0, 243, 255, 0.1); }
+        #setup-toggle:hover { box-shadow: 0 0 15px rgba(0, 243, 255, 0.3); background: rgba(0, 243, 255, 0.1); }
 
         /* CLOUD LOGIN OVERLAY */
         #login-screen {
@@ -118,6 +110,63 @@
         .login-input:focus { outline: none; border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 243, 255, 0.2); }
         .btn-connect { border: 1px solid var(--neon-cyan); color: var(--neon-cyan); padding: 15px; width: 100%; font-size: 1.2rem; }
         .btn-connect:hover { box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.2); }
+
+        /* TABLE SETUP MENU MODAL */
+        #setup-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            background: radial-gradient(circle at center, rgba(17, 24, 39, 0.92) 0%, rgba(5, 5, 5, 0.98) 100%);
+            z-index: 1800; backdrop-filter: blur(10px); padding: 20px;
+        }
+        .setup-box {
+            background: var(--panel-bg); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 8px;
+            padding: 30px 40px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15), 0 20px 60px rgba(0,0,0,0.9);
+        }
+        .setup-header {
+            font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--neon-gold);
+            letter-spacing: 5px; text-transform: uppercase; text-align: center;
+            border-bottom: 1px solid var(--border-dim); padding-bottom: 15px; margin: 0 0 24px 0;
+        }
+        .setup-group { margin-bottom: 20px; }
+        .setup-label {
+            display: block; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 500;
+            color: #cbd5e1; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+        }
+        .player-count-row { display: flex; gap: 10px; }
+        .count-btn {
+            flex: 1; padding: 10px 0; background: #000; border: 1px solid var(--border-dim); border-radius: 6px;
+            color: #94a3b8; font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; font-weight: 700;
+            cursor: pointer; transition: 0.2s;
+        }
+        .count-btn:hover { border-color: var(--neon-cyan); color: white; }
+        .count-btn.selected {
+            border-color: var(--neon-cyan); color: var(--neon-cyan);
+            background: rgba(0, 243, 255, 0.12);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
+        }
+        .setup-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .setup-select {
+            width: 100%; background: #000; border: 1px solid var(--border-dim); border-radius: 6px;
+            color: white; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; padding: 10px 12px;
+            outline: none; cursor: pointer; transition: 0.2s;
+        }
+        .setup-select:focus, .setup-select:hover { border-color: var(--neon-cyan); }
+        .ai-roster-list {
+            display: flex; flex-direction: column; gap: 8px;
+            background: rgba(0,0,0,0.45); border: 1px solid var(--border-dim); border-radius: 6px;
+            padding: 12px; max-height: 240px; overflow-y: auto;
+        }
+        .ai-roster-row {
+            display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 12px;
+            padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.06);
+        }
+        .ai-roster-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .ai-roster-name {
+            font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px;
+            color: var(--neon-gold); text-transform: uppercase;
+        }
+        .setup-actions { display: flex; gap: 14px; margin-top: 24px; }
 
         #game-screen { display: none; width: 100%; justify-content: center; }
         .master-layout { display: flex; gap: 40px; width: 100%; max-width: 1400px; margin-top: 3vh; align-items: stretch; justify-content: center; }
@@ -148,17 +197,44 @@
 
         .avatar { width: 55px; height: 55px; border-radius: 50%; background: #1e293b; border: 1px solid var(--border-dim); object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.8); transition: all 0.3s ease; }
         
-        .nameplate { background: #000; border: 1px solid var(--border-dim); padding: 4px 10px; border-radius: 4px; font-family: 'Rajdhani', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #94a3b8; }
+        .nameplate { background: #000; border: 1px solid var(--border-dim); padding: 4px 10px; border-radius: 4px; font-family: 'Rajdhani', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #94a3b8; transition: all 0.3s ease; }
         .player-action-text { min-height: 18px; font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 2px 8px; border-radius: 2px; display: flex; align-items: center; justify-content: center; white-space: nowrap;}
         
-        .seat.active .avatar { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 243, 255, 0.4); transform: scale(1.05); }
-        .seat.active .nameplate { border-color: var(--neon-cyan); color: var(--neon-cyan); text-shadow: 0 0 8px rgba(0, 243, 255, 0.5); }
+        /* UPGRADED ACTIVE TURN HIGHLIGHT: AVATAR + CARDS */
+        .seat.active .avatar { 
+            border: 2.5px solid var(--neon-cyan); 
+            box-shadow: 0 0 18px rgba(0, 243, 255, 0.65), 0 0 6px rgba(0, 243, 255, 0.4); 
+            transform: scale(1.06); 
+        }
+        .seat.active .nameplate { 
+            border-color: var(--neon-cyan); 
+            color: var(--neon-cyan); 
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6); 
+        }
+        .seat.active .css-card {
+            border: 2.5px solid var(--neon-cyan) !important;
+            box-shadow: 0 0 14px rgba(0, 243, 255, 0.6), 0 0 5px rgba(0, 243, 255, 0.35) !important;
+        }
 
         .dealer-button { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: transparent; color: white; border: 1px solid white; font-family: 'Rajdhani', sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 12px; z-index: 15; top: -10px; right: -20px; backdrop-filter: blur(5px); }
 
         .table-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 20px; z-index: 5; }
-        .main-pot { display: flex; align-items: center; gap: 10px; padding: 5px 15px; border-radius: 4px; border: 1px solid var(--neon-gold); background: rgba(0,0,0,0.6); box-shadow: 0 0 15px rgba(255, 215, 0, 0.1); }
-        .pot-amount { font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--neon-gold); text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); letter-spacing: 1px; }
+        
+        /* UPGRADED CASINO POT DISPLAY */
+        .main-pot { 
+            display: flex; align-items: center; gap: 10px; 
+            padding: 8px 22px; border-radius: 6px; 
+            border: 2px solid rgba(255, 255, 255, 0.9); 
+            background: rgba(0, 0, 0, 0.72); 
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.08); 
+        }
+        .pot-amount { 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 1.65rem; font-weight: 600; 
+            color: var(--neon-gold); 
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.35); 
+            letter-spacing: 3px; 
+        }
         
         .community-cards { display: flex; gap: 10px; min-height: 125px; }
 
@@ -237,14 +313,24 @@
 
         .poker-btn:disabled { opacity: 0.25; cursor: not-allowed; border-color: #334155 !important; color: #64748b !important; box-shadow: none !important; }
         
-        .btn-fold { border: 1px solid var(--neon-red); color: var(--neon-red); }
-        .btn-fold:hover:not(:disabled) { box-shadow: 0 0 15px rgba(255, 51, 102, 0.3), inset 0 0 10px rgba(255, 51, 102, 0.2); }
+        /* SUBTLE RESTING NEON GLOW ON ACTION BUTTONS */
+        .btn-fold { 
+            border: 1px solid var(--neon-red); color: var(--neon-red); 
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.28), inset 0 0 6px rgba(255, 0, 60, 0.12);
+        }
+        .btn-fold:hover:not(:disabled) { box-shadow: 0 0 18px rgba(255, 51, 102, 0.5), inset 0 0 12px rgba(255, 51, 102, 0.25); }
         
-        .btn-call { border: 1px solid var(--neon-cyan); color: var(--neon-cyan); }
-        .btn-call:hover:not(:disabled) { box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.2); }
+        .btn-call { 
+            border: 1px solid var(--neon-cyan); color: var(--neon-cyan); 
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.28), inset 0 0 6px rgba(0, 243, 255, 0.12);
+        }
+        .btn-call:hover:not(:disabled) { box-shadow: 0 0 18px rgba(0, 243, 255, 0.5), inset 0 0 12px rgba(0, 243, 255, 0.25); }
         
-        .btn-raise { border: 1px solid var(--neon-green); color: var(--neon-green); }
-        .btn-raise:hover:not(:disabled) { box-shadow: 0 0 15px rgba(0, 255, 102, 0.3), inset 0 0 10px rgba(0, 255, 102, 0.2); }
+        .btn-raise { 
+            border: 1px solid var(--neon-green); color: var(--neon-green); 
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.28), inset 0 0 6px rgba(0, 255, 102, 0.12);
+        }
+        .btn-raise:hover:not(:disabled) { box-shadow: 0 0 18px rgba(0, 255, 102, 0.5), inset 0 0 12px rgba(0, 255, 102, 0.25); }
 
         .bet-controls { display: flex; align-items: center; gap: 15px; }
         .bet-btn { background: transparent; border: 1px solid #475569; color: white; width: 32px; height: 32px; border-radius: 6px; font-size: 1.2rem; font-family: 'Inter', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; transition: 0.2s; }
@@ -305,8 +391,7 @@
     </div>
     
     <div id="rebuy-toggle">REBUY ALL OPPONENTS</div>
-    <div id="buyin-toggle">AI BUY-IN: $1.5M</div>
-    <div id="stakes-toggle">STAKES: $50K/$100K</div>
+    <div id="setup-toggle">TABLE SETUP</div>
 
     <!-- INITIAL CLOUD LOGIN OVERLAY -->
     <div id="login-screen">
@@ -315,6 +400,59 @@
             <input type="text" id="player-id-input" class="login-input" placeholder="ENTER PLAYER ID" autocomplete="off">
             <button id="btn-login" class="poker-btn btn-connect">CONNECT TO CLOUD</button>
             <div id="login-status" style="margin-top: 15px; color: var(--neon-cyan); font-family: 'Rajdhani', sans-serif; letter-spacing: 2px; text-transform: uppercase;"></div>
+        </div>
+    </div>
+
+    <!-- DEDICATED TABLE SETUP MENU -->
+    <div id="setup-modal">
+        <div class="setup-box">
+            <h2 class="setup-header">Table Setup</h2>
+
+            <div class="setup-group">
+                <label class="setup-label">Number of Players (You + 3 to 8 AI)</label>
+                <div class="player-count-row" id="player-count-btns">
+                    <button class="count-btn" data-count="4">4</button>
+                    <button class="count-btn" data-count="5">5</button>
+                    <button class="count-btn" data-count="6">6</button>
+                    <button class="count-btn" data-count="7">7</button>
+                    <button class="count-btn" data-count="8">8</button>
+                    <button class="count-btn selected" data-count="9">9</button>
+                </div>
+            </div>
+
+            <div class="setup-grid-2">
+                <div>
+                    <label class="setup-label" for="setup-buyin">AI Buy In Amount:</label>
+                    <select id="setup-buyin" class="setup-select">
+                        <option value="0">$1.5M</option>
+                        <option value="1">$5M</option>
+                        <option value="2">$10M</option>
+                        <option value="3">$25M</option>
+                        <option value="4">$50M</option>
+                        <option value="5">$100M</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="setup-label" for="setup-stakes">Stakes Amount (aka Blinds):</label>
+                    <select id="setup-stakes" class="setup-select">
+                        <option value="0">$50K / $100K</option>
+                        <option value="1">$100K / $200K</option>
+                        <option value="2">$250K / $500K</option>
+                        <option value="3">$500K / $1M</option>
+                        <option value="4">$1M / $2M</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="setup-group">
+                <label class="setup-label">AI Play Style Roster</label>
+                <div class="ai-roster-list" id="setup-ai-roster"></div>
+            </div>
+
+            <div class="setup-actions">
+                <button id="btn-setup-cancel" class="poker-btn btn-fold" style="display: none;">CANCEL</button>
+                <button id="btn-setup-start" class="poker-btn btn-raise">DEAL / APPLY SETTINGS</button>
+            </div>
         </div>
     </div>
 
@@ -330,8 +468,8 @@
                         <div class="community-cards" id="ui-community"></div>
                     </div>
 
-                    <!-- SEAT MAP: 10 PLAYERS -->
-                    <div class="seat active" id="seat-user">
+                    <!-- SEAT MAP -->
+                    <div class="seat" id="seat-user">
                         <div class="player-hand" id="ui-user-hand"></div>
                         <img src="avatar_user.png" class="avatar" alt="You" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%231e293b\'/><circle cx=\'50\' cy=\'40\' r=\'20\' fill=\'%2394a3b8\'/><path d=\'M 20 100 Q 50 60 80 100 Z\' fill=\'%2394a3b8\'/></svg>'">
                         <div class="nameplate">YOU</div>
@@ -479,25 +617,22 @@
     <!-- POKER CLOUD ENGINE (TYPE=MODULE FOR FIREBASE IMPORTS) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // Initialize the API Key Input
         const vegasApiKeyInput = document.getElementById('vegas-api-key');
 
-        // Load the API key if it exists in local storage
         const savedApiKey = localStorage.getItem('vegas_pro_api_key');
         if (savedApiKey) {
             vegasApiKeyInput.value = savedApiKey;
         }
 
-        // Auto-save the API key whenever it is pasted or changed
         vegasApiKeyInput.addEventListener('change', (e) => {
             localStorage.setItem('vegas_pro_api_key', e.target.value.trim());
         });
 
         const firebaseConfig = {
-            apiKey: "AIzaSyCSWZMLtsbybfGo0ZUaH7UhLVHcokgkhcA",
+            apiKey: "",
             authDomain: "vegas-pro-6256c.firebaseapp.com",
             projectId: "vegas-pro-6256c",
             storageBucket: "vegas-pro-6256c.firebasestorage.app",
@@ -506,7 +641,6 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
         const db = getFirestore(app);
         let cloudDocRef = null;
 
@@ -521,7 +655,6 @@
 
         let soundEnabled = true;
         
-        // Volume Slider Logic
         document.getElementById('volume-slider').addEventListener('input', (e) => {
             currentVolume = parseFloat(e.target.value);
             Object.values(sfx).forEach(s => s.volume = currentVolume);
@@ -538,7 +671,6 @@
             }
         });
 
-        // Toggle Button Logic
         document.getElementById('sound-toggle').addEventListener('click', (e) => {
             soundEnabled = !soundEnabled;
             let slider = document.getElementById('volume-slider');
@@ -566,8 +698,8 @@
         let aiBankrolls = {};
         let lastHandDeltas = {};
         let previousBankrolls = {};
+        let gameStarted = false;
         
-        // NEW STAKES LOGIC
         const STAKES_TIERS = [
             { label: "$50K/$100K", bigBlind: 100000 },
             { label: "$100K/$200K", bigBlind: 200000 },
@@ -577,7 +709,6 @@
         ];
         let currentStakesIdx = 0;
 
-        // NEW BUY-IN LOGIC
         const BUYIN_TIERS = [
             { label: "$1.5M", amount: 1500000 },
             { label: "$5M", amount: 5000000 },
@@ -588,16 +719,31 @@
         ];
         let currentBuyinIdx = 0;
 
+        // MASTER AI LIST & DYNAMIC PLAY STYLES
+        const MASTER_AI_PLAYERS = ['PRO', 'HUSTLER', 'GAMBIT', 'SMOOTH', 'WILD', 'SHARK', 'ROBBY', 'SCOOTER', 'ROCK'];
+        let totalPlayers = 9; // Default: You + 8 AI (supports 4 to 9 total players)
+        let AI_PLAYERS = MASTER_AI_PLAYERS.slice(0, totalPlayers - 1);
+        let ALL_SEATS = ['YOU', ...AI_PLAYERS];
+
+        const aiStyles = {
+            'PRO': 'MANIAC',
+            'HUSTLER': 'MANIAC',
+            'WILD': 'MANIAC',
+            'SHARK': 'MANIAC',
+            'SMOOTH': 'BALANCED',
+            'ROBBY': 'BALANCED',
+            'SCOOTER': 'BALANCED',
+            'GAMBIT': 'ROCK',
+            'ROCK': 'ROCK'
+        };
+
         let pot = 0; 
         let currentCallAmount = STAKES_TIERS[currentStakesIdx].bigBlind; 
         let customRaiseAmount = STAKES_TIERS[currentStakesIdx].bigBlind;
         let gamePhase = 0; let deck = []; let communityCards = []; let isProcessing = false; let currentWinAmount = 0;
 
         let playerStates = {};
-        const AI_PLAYERS = ['PRO', 'HUSTLER', 'GAMBIT', 'SMOOTH', 'WILD', 'SHARK', 'ROBBY', 'SCOOTER', 'ROCK'];
-        const ALL_SEATS = ['YOU', ...AI_PLAYERS];
-
-        ALL_SEATS.forEach(p => playerStates[p] = { isActive: true, hand: [], lastAction: 'WAITING' });
+        ['YOU', ...MASTER_AI_PLAYERS].forEach(p => playerStates[p] = { isActive: true, hand: [], lastAction: 'WAITING' });
 
         const SUITS = { 'H': '&hearts;', 'D': '&diams;', 'S': '&spades;', 'C': '&clubs;' };
         const RANKS = ['2','3','4','5','6','7','8','9','T','J','Q','K','A'];
@@ -611,40 +757,127 @@
         const btnFold = document.getElementById('btn-fold'); const btnPlus = document.getElementById('btn-plus');
         const btnMinus = document.getElementById('btn-minus');
 
+        // -----------------------------------------------------------
+        // TABLE SETUP MENU LOGIC
+        // -----------------------------------------------------------
+        let draftTotalPlayers = totalPlayers;
+
+        function renderSetupRoster(count) {
+            const container = document.getElementById('setup-ai-roster');
+            const seatedAIs = MASTER_AI_PLAYERS.slice(0, count - 1);
+            let html = '';
+            seatedAIs.forEach(ai => {
+                const style = aiStyles[ai] || 'BALANCED';
+                html += `
+                    <div class="ai-roster-row">
+                        <span class="ai-roster-name">${ai}</span>
+                        <select class="setup-select ai-style-select" data-ai="${ai}">
+                            <option value="ROCK" ${style === 'ROCK' ? 'selected' : ''}>ROCK (Tight/Conservative)</option>
+                            <option value="BALANCED" ${style === 'BALANCED' ? 'selected' : ''}>BALANCED (Standard)</option>
+                            <option value="MANIAC" ${style === 'MANIAC' ? 'selected' : ''}>MANIAC (Hyper-Aggressive)</option>
+                        </select>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function openSetupModal(isMidGame = false) {
+            draftTotalPlayers = totalPlayers;
+            document.querySelectorAll('.count-btn').forEach(btn => {
+                btn.classList.toggle('selected', parseInt(btn.dataset.count) === draftTotalPlayers);
+            });
+            document.getElementById('setup-buyin').value = currentBuyinIdx;
+            document.getElementById('setup-stakes').value = currentStakesIdx;
+            renderSetupRoster(draftTotalPlayers);
+            document.getElementById('btn-setup-cancel').style.display = isMidGame ? 'flex' : 'none';
+            document.getElementById('setup-modal').style.display = 'flex';
+        }
+
+        document.querySelectorAll('.count-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                playSound('chip');
+                draftTotalPlayers = parseInt(btn.dataset.count);
+                document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                renderSetupRoster(draftTotalPlayers);
+            });
+        });
+
+        document.getElementById('setup-toggle').addEventListener('click', () => {
+            if (isProcessing) return;
+            openSetupModal(true);
+        });
+
+        document.getElementById('btn-setup-cancel').addEventListener('click', () => {
+            document.getElementById('setup-modal').style.display = 'none';
+        });
+
+        document.getElementById('btn-setup-start').addEventListener('click', () => {
+            if (gameStarted && pot > 0) {
+                if (!confirm("Applying new table settings will start a fresh hand. Continue?")) return;
+            }
+
+            // Save player count
+            totalPlayers = draftTotalPlayers;
+            AI_PLAYERS = MASTER_AI_PLAYERS.slice(0, totalPlayers - 1);
+            ALL_SEATS = ['YOU', ...AI_PLAYERS];
+
+            // Save Buy-In & Stakes
+            currentBuyinIdx = parseInt(document.getElementById('setup-buyin').value);
+            currentStakesIdx = parseInt(document.getElementById('setup-stakes').value);
+            document.getElementById('ui-blinds-dash').innerText = STAKES_TIERS[currentStakesIdx].label;
+
+            // Save dynamic AI styles
+            document.querySelectorAll('.ai-style-select').forEach(sel => {
+                aiStyles[sel.dataset.ai] = sel.value;
+            });
+
+            // Hide unseated AI seats on the table
+            MASTER_AI_PLAYERS.forEach(ai => {
+                let seat = document.getElementById('seat-' + ai.toLowerCase());
+                if (seat) {
+                    seat.style.display = AI_PLAYERS.includes(ai) ? 'flex' : 'none';
+                }
+            });
+
+            document.getElementById('setup-modal').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'flex';
+            document.getElementById('rebuy-toggle').style.display = 'block';
+            document.getElementById('setup-toggle').style.display = 'block';
+
+            lastHandDeltas = {};
+            previousBankrolls = {};
+            gameStarted = true;
+            playSound('chip');
+            startNewHand();
+        });
+
         // CLOUD LOGIN LOGIC
         document.getElementById('btn-login').addEventListener('click', async () => {
             const playerId = document.getElementById('player-id-input').value.trim().toUpperCase();
             if (!playerId) return;
 
             document.getElementById('login-status').innerText = "SYNCING WITH CLOUD...";
-            document.getElementById('login-status').style.color = "var(--neon-cyan)";
             cloudDocRef = doc(db, "saves", playerId);
             
             try {
-                if (!auth.currentUser) {
-                    await signInAnonymously(auth);
-                }
-
                 const docSnap = await getDoc(cloudDocRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data();
                     bankroll = data.bankroll;
                     aiBankrolls = data.aiBankrolls;
                     
-                    AI_PLAYERS.forEach(ai => { if(aiBankrolls[ai] === undefined) aiBankrolls[ai] = BUYIN_TIERS[currentBuyinIdx].amount; });
+                    MASTER_AI_PLAYERS.forEach(ai => { if(aiBankrolls[ai] === undefined) aiBankrolls[ai] = BUYIN_TIERS[currentBuyinIdx].amount; });
                 } else {
                     bankroll = 3256000;
                     aiBankrolls = {};
-                    AI_PLAYERS.forEach(ai => aiBankrolls[ai] = BUYIN_TIERS[currentBuyinIdx].amount);
+                    MASTER_AI_PLAYERS.forEach(ai => aiBankrolls[ai] = BUYIN_TIERS[currentBuyinIdx].amount);
                     await setDoc(cloudDocRef, { bankroll, aiBankrolls });
                 }
 
                 document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('game-screen').style.display = 'flex';
-                document.getElementById('rebuy-toggle').style.display = 'block';
-                document.getElementById('buyin-toggle').style.display = 'block';
-                document.getElementById('stakes-toggle').style.display = 'block';
-                startNewHand();
+                openSetupModal(false);
             } catch (error) {
                 console.error(error);
                 document.getElementById('login-status').innerText = "ERROR CONNECTING TO DATABASE";
@@ -652,21 +885,12 @@
             }
         });
 
-        // AI BUY-IN TOGGLE LOGIC
-        document.getElementById('buyin-toggle').addEventListener('click', () => {
-            if (isProcessing) return;
-            currentBuyinIdx = (currentBuyinIdx + 1) % BUYIN_TIERS.length;
-            let newBuyin = BUYIN_TIERS[currentBuyinIdx];
-            document.getElementById('buyin-toggle').innerText = `AI BUY-IN: ${newBuyin.label}`;
-            playSound('chip');
-        });
-
         // REBUY LOGIC
         document.getElementById('rebuy-toggle').addEventListener('click', () => {
             let currentAmt = BUYIN_TIERS[currentBuyinIdx].amount;
             let currentLabel = BUYIN_TIERS[currentBuyinIdx].label;
             
-            if(confirm(`Rebuy all AI opponents for ${currentLabel} each? Your bankroll will remain untouched.`)) {
+            if(confirm(`Rebuy all seated AI opponents for ${currentLabel} each? Your bankroll will remain untouched.`)) {
                 AI_PLAYERS.forEach(ai => aiBankrolls[ai] = currentAmt);
                 lastHandDeltas = {}; 
                 previousBankrolls = {};
@@ -674,33 +898,6 @@
                 logHandResult('SYSTEM', 'TABLE RESET', `AIs REBOUGHT FOR ${currentLabel}`);
                 playSound('chip');
                 startNewHand();
-            }
-        });
-
-        // STAKES TOGGLE LOGIC
-        document.getElementById('stakes-toggle').addEventListener('click', () => {
-            if (isProcessing) return;
-            if (pot > 0) {
-                if(!confirm("Changing stakes will reset the current hand. Continue?")) return;
-            }
-            
-            currentStakesIdx = (currentStakesIdx + 1) % STAKES_TIERS.length;
-            let newStakes = STAKES_TIERS[currentStakesIdx];
-            
-            document.getElementById('stakes-toggle').innerText = `STAKES: ${newStakes.label}`;
-            document.getElementById('ui-blinds-dash').innerText = newStakes.label;
-            
-            playSound('chip');
-            
-            lastHandDeltas = {}; 
-            previousBankrolls = {};
-            
-            if (pot > 0) {
-                startNewHand();
-            } else {
-                currentCallAmount = newStakes.bigBlind;
-                customRaiseAmount = newStakes.bigBlind;
-                updateUI();
             }
         });
 
@@ -731,13 +928,12 @@
             else { el.innerHTML = ''; }
         }
 
-        function clearAllOnTableActions() { ALL_SEATS.forEach(p => setOnTableAction(p, '')); }
+        function clearAllOnTableActions() { ['YOU', ...MASTER_AI_PLAYERS].forEach(p => setOnTableAction(p, '')); }
 
         function updatePlayerStatuses() {
             const container = document.getElementById('ui-ledger'); if(!container) return;
             let html = '';
             
-            // DYNAMIC SORTING: YOU pinned top, then rich to poor, $0 OUTs at the bottom
             let sortedSeats = [...ALL_SEATS].sort((a, b) => {
                 if (a === 'YOU') return -1;
                 if (b === 'YOU') return 1;
@@ -754,7 +950,6 @@
                 let state = playerStates[p] ? playerStates[p].lastAction : 'WAITING';
                 let pBank = p === 'YOU' ? bankroll : aiBankrolls[p];
                 
-                // Force OUT state if bankroll is 0
                 if (pBank <= 0) {
                     state = 'OUT';
                 } else if (!playerStates[p]?.isActive) {
@@ -871,6 +1066,15 @@
             document.getElementById('btn-double').style.display = 'none'; document.getElementById('btn-next-hand').innerText = 'START NEXT HAND';
             currentWinAmount = 0;
 
+            // Ensure unseated AIs remain hidden and inactive
+            MASTER_AI_PLAYERS.forEach(ai => {
+                if (!AI_PLAYERS.includes(ai)) {
+                    playerStates[ai] = { isActive: false, hand: [], lastAction: 'OUT' };
+                    let seat = document.getElementById('seat-' + ai.toLowerCase());
+                    if (seat) seat.style.display = 'none';
+                }
+            });
+
             ALL_SEATS.forEach(p => {
                 if(p !== 'YOU' && aiBankrolls[p] <= 0) {
                     playerStates[p] = { isActive: false, hand: [], lastAction: 'BUSTED' };
@@ -901,7 +1105,8 @@
                     if(handDiv) { handDiv.innerHTML = generateCardHTML(null, true) + generateCardHTML(null, true); animateCardsIn(handDiv); }
                 }
             });
-            logAction('Dealer', 'shuffles deck'); updateUI(); document.getElementById('seat-user').classList.add('active');
+            logAction('Dealer', 'shuffles deck'); updateUI(); 
+            document.getElementById('seat-user').classList.add('active');
         }
 
         function triggerPayoutModal(winnerID, handName, amount, isSplit = false) {
@@ -946,6 +1151,7 @@
         }
 
         function executeShowdown() {
+            document.querySelectorAll('.seat').forEach(s => s.classList.remove('active'));
             logAction('Dealer', 'announces showdown'); let activePlayers = ALL_SEATS.filter(p => playerStates[p].isActive);
             
             if (activePlayers.length === 1) {
@@ -1044,22 +1250,23 @@
         }
 
         // -----------------------------------------------------------
-        // MIXED-ECOSYSTEM AI LOGIC
+        // DYNAMIC AI LOGIC (ROCK / BALANCED / MANIAC)
         // -----------------------------------------------------------
         async function processAITurns() {
-            let activeCount = Object.values(playerStates).filter(p => p.isActive).length;
+            let activeCount = ALL_SEATS.filter(p => playerStates[p].isActive).length;
             if (activeCount <= 1) return;
             
             const apiKey = vegasApiKeyInput.value.trim();
 
             for (let i = 0; i < AI_PLAYERS.length; i++) {
-                // Re-evaluate active players in case someone folded
-                let currentActive = Object.values(playerStates).filter(p => p.isActive).length; 
+                let currentActive = ALL_SEATS.filter(p => playerStates[p].isActive).length; 
                 if (currentActive === 1) break; 
                 
                 let ai = AI_PLAYERS[i]; if (!playerStates[ai].isActive) continue; 
+                const style = aiStyles[ai] || 'BALANCED';
                 
                 let seatEl = document.getElementById('seat-' + ai.toLowerCase()); seatEl.classList.add('active'); playSound('turn');
+                await new Promise(r => setTimeout(r, 900 + Math.random() * 500));
                 
                 let action = 'call';
                 
@@ -1070,18 +1277,21 @@
                     const handCards = playerStates[ai].hand.map(c => `${c.rank} of ${c.suit}`).join(", ");
                     const commCards = communityCards.map(c => `${c.rank} of ${c.suit}`).join(", ");
                     
-                    // Inject short-handed/heads-up context into the API prompt
+                    const styleDesc = style === 'MANIAC' 
+                        ? "MANIAC (Hyper-Aggressive, bluffs often, raises big)"
+                        : (style === 'ROCK' ? "ROCK (Tight/Conservative, waits for strong hands)" : "BALANCED (Standard solid poker strategy)");
+
                     let dynamicAdvice = currentActive <= 2 
                         ? "You are playing HEADS UP (1-on-1). Widen your range significantly, fold much less, and play very aggressively." 
-                        : (currentActive <= 4 ? "The table is short-handed. Play slightly more aggressively than usual." : "Play your standard character style.");
+                        : (currentActive <= 4 ? "The table is short-handed. Play slightly more aggressively than usual." : "Play your assigned style.");
 
-                    const prompt = `You are playing Texas Hold'em as the character "${ai}".
+                    const prompt = `You are playing Texas Hold'em as "${ai}" with play style: ${styleDesc}.
                     You have a bankroll of ${aiBankroll}. The pot is ${pot}. The current bet to call is ${currentCallAmount}. The big blind is ${bb}.
                     Your hand: ${handCards}.
                     Community cards: ${commCards || "None"}.
                     Table state: ${dynamicAdvice}
                     
-                    Respond strictly with ONLY ONE of these actions based on your hand strength and character:
+                    Respond strictly with ONLY ONE of these actions:
                     FOLD
                     CALL
                     RAISE (Small)
@@ -1123,12 +1333,15 @@
                     let amt = currentCallAmount; 
                     
                     if (action === 'raise') {
-                        const isManiac = ['PRO', 'HUSTLER', 'WILD', 'SHARK'].includes(ai);
-                        if (isManiac) {
-                            let multiplier = Math.floor(Math.random() * 4) + 2; 
-                            amt = (currentCallAmount === 0 ? STAKES_TIERS[currentStakesIdx].bigBlind : currentCallAmount) * multiplier;
+                        const base = currentCallAmount === 0 ? STAKES_TIERS[currentStakesIdx].bigBlind : currentCallAmount;
+                        if (style === 'MANIAC') {
+                            let multiplier = Math.floor(Math.random() * 4) + 2; // 2x to 5x
+                            amt = base * multiplier;
+                        } else if (style === 'BALANCED') {
+                            let multiplier = Math.floor(Math.random() * 2) + 2; // 2x to 3x
+                            amt = base * multiplier;
                         } else {
-                            amt = (currentCallAmount === 0 ? STAKES_TIERS[currentStakesIdx].bigBlind : currentCallAmount) * 2;
+                            amt = base * 2; // Rock: 2x
                         }
                     }
 
@@ -1139,36 +1352,46 @@
                     if(action === 'raise' || action === 'all in') currentCallAmount = amt; 
                     logAction(ai, action, amt); playSound('chip'); 
                 }
-                updateUI(); seatEl.classList.remove('active'); await new Promise(r => setTimeout(r, 500)); 
+                updateUI(); seatEl.classList.remove('active'); await new Promise(r => setTimeout(r, 450)); 
             }
         }
         
         function calculateRandomAction(aiName, activeCount) {
             let rand = Math.random(); 
-            const isManiac = ['PRO', 'HUSTLER', 'WILD', 'SHARK'].includes(aiName);
+            const style = aiStyles[aiName] || 'BALANCED';
             
-            // HEADS-UP / SHORT-HANDED MODIFIER
             if (activeCount <= 2) {
-                if (isManiac) {
+                // HEADS-UP
+                if (style === 'MANIAC') {
                     if (rand > 0.50) return 'raise'; 
                     if (rand < 0.15) return 'fold';
+                } else if (style === 'BALANCED') {
+                    if (rand > 0.62) return 'raise';
+                    if (rand < 0.20) return 'fold';
                 } else {
-                    if (rand > 0.70) return 'raise';
+                    if (rand > 0.72) return 'raise';
                     if (rand < 0.25) return 'fold';
                 }
             } else if (activeCount <= 4) {
-                if (isManiac) {
+                // SHORT-HANDED
+                if (style === 'MANIAC') {
                     if (rand > 0.55) return 'raise'; 
                     if (rand < 0.25) return 'fold';
+                } else if (style === 'BALANCED') {
+                    if (rand > 0.70) return 'raise';
+                    if (rand < 0.30) return 'fold';
                 } else {
                     if (rand > 0.80) return 'raise';
                     if (rand < 0.35) return 'fold';
                 }
             } else {
-                // STANDARD FULL RING
-                if (isManiac) {
+                // FULL RING
+                if (style === 'MANIAC') {
                     if (rand > 0.60) return 'raise'; 
                     if (rand < 0.35) return 'fold';
+                } else if (style === 'BALANCED') {
+                    if (rand > 0.78) return 'raise';
+                    if (rand < 0.40) return 'fold';
                 } else {
                     if (rand > 0.90) return 'raise';
                     if (rand < 0.45) return 'fold';
@@ -1189,12 +1412,12 @@
             if (gamePhase === 1) { cardsToDeal = [deck.pop(), deck.pop(), deck.pop()]; } else if (gamePhase === 2 || gamePhase === 3) { cardsToDeal = [deck.pop()]; } 
             cardsToDeal = cardsToDeal.filter(c => c !== undefined); communityCards.push(...cardsToDeal); await dealCommunityCardsAnimation(cardsToDeal); updateUI(); await new Promise(r => setTimeout(r, 1000)); 
 
-            let activeCount = Object.values(playerStates).filter(p => p.isActive).length;
+            let activeCount = ALL_SEATS.filter(p => playerStates[p].isActive).length;
             if (activeCount === 1) { 
                 executeShowdown(); 
             } else if (!playerStates['YOU'].isActive || bankroll <= 0) { 
                 await processAITurns();
-                let newActiveCount = Object.values(playerStates).filter(p => p.isActive).length;
+                let newActiveCount = ALL_SEATS.filter(p => playerStates[p].isActive).length;
                 if (newActiveCount === 1) { executeShowdown(); } else { advancePhase(); }
             } 
             else { 
@@ -1205,12 +1428,13 @@
         btnCall.addEventListener('click', async () => {
             if (!isProcessing) {
                 isProcessing = true; setButtonsEnabled(false);
+                document.getElementById('seat-user').classList.remove('active');
                 let callAmt = Math.min(bankroll, currentCallAmount); bankroll -= callAmt; pot += callAmt;
                 if (callAmt < currentCallAmount || bankroll === 0) { logAction('YOU', 'all in', callAmt); } else { logAction('YOU', 'call', callAmt); }
                 playSound('chip'); updateUI(); 
                 
                 await processAITurns();
-                let activeCount = Object.values(playerStates).filter(p => p.isActive).length;
+                let activeCount = ALL_SEATS.filter(p => playerStates[p].isActive).length;
                 if (activeCount <= 1) { executeShowdown(); } else { advancePhase(); }
             }
         });
@@ -1219,11 +1443,12 @@
             let totalBet = currentCallAmount + customRaiseAmount;
             if (bankroll >= totalBet && !isProcessing) {
                 isProcessing = true; setButtonsEnabled(false);
+                document.getElementById('seat-user').classList.remove('active');
                 bankroll -= totalBet; pot += totalBet; currentCallAmount = totalBet; 
                 logAction('YOU', 'raise', totalBet); playSound('chip'); customRaiseAmount = STAKES_TIERS[currentStakesIdx].bigBlind; updateUI(); 
                 
                 await processAITurns();
-                let activeCount = Object.values(playerStates).filter(p => p.isActive).length;
+                let activeCount = ALL_SEATS.filter(p => playerStates[p].isActive).length;
                 if (activeCount <= 1) { executeShowdown(); } else { advancePhase(); }
             }
         });
@@ -1231,10 +1456,11 @@
         btnFold.addEventListener('click', async () => { 
             if(!isProcessing) { 
                 isProcessing = true; setButtonsEnabled(false);
+                document.getElementById('seat-user').classList.remove('active');
                 logAction('YOU', 'fold'); foldPlayer('YOU'); playSound('fold'); 
                 
                 await processAITurns();
-                let activeCount = Object.values(playerStates).filter(p => p.isActive).length;
+                let activeCount = ALL_SEATS.filter(p => playerStates[p].isActive).length;
                 if (activeCount <= 1) { executeShowdown(); } else { advancePhase(); }
             } 
         });
