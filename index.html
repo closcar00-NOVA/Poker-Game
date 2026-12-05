@@ -863,7 +863,12 @@
 
             document.getElementById('login-status').innerText = "SYNCING WITH CLOUD...";
             cloudDocRef = doc(db, "saves", playerId);
-            
+            try {
+                if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
+                const docSnap = await getDoc(cloudDocRef);
+                if (docSnap.exists()) {
             try {
                 const docSnap = await getDoc(cloudDocRef);
                 if (docSnap.exists()) {
