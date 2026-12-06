@@ -618,8 +618,6 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         // Initialize the API Key Input
@@ -646,6 +644,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const auth = getAuth(app);
+        let cloudDocRef = null;
 
         const sfx = {
             shuffle: new Audio('snd_shuffle.mp3'), deal: new Audio('snd_deal.mp3'),
@@ -863,13 +862,11 @@
 
             document.getElementById('login-status').innerText = "SYNCING WITH CLOUD...";
             cloudDocRef = doc(db, "saves", playerId);
+            
             try {
                 if (!auth.currentUser) {
                     await signInAnonymously(auth);
                 }
-                const docSnap = await getDoc(cloudDocRef);
-                if (docSnap.exists()) {
-            try {
                 const docSnap = await getDoc(cloudDocRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data();
