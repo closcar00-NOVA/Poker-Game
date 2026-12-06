@@ -1459,7 +1459,7 @@
         // -----------------------------------------------------------
         // DYNAMIC AI LOGIC (ROCK / BALANCED / MANIAC)
         // -----------------------------------------------------------
-        async function processAITurns() {
+async function processAITurns() {
             let activeCount = ALL_SEATS.filter(p => playerStates[p].isActive).length;
             if (activeCount <= 1) return;
             
@@ -1472,8 +1472,9 @@
                 let ai = AI_PLAYERS[i]; if (!playerStates[ai].isActive) continue; 
                 const style = aiStyles[ai] || 'BALANCED';
                 
-                let seatEl = document.getElementById('seat-' + ai.toLowerCase()); seatEl.classList.add('active'); playSound('turn');
-                await new Promise(r => setTimeout(r, 900 + Math.random() * 500));
+                let seatEl = document.getElementById('seat-' + ai.toLowerCase()); 
+                seatEl.classList.add('active'); 
+                playSound('turn');
                 
                 let action = 'call';
                 
@@ -1506,11 +1507,15 @@
                     RAISE (Large)
                     ALL IN`;
 
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 3000);
+
                     try {
-                        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${apiKey}`;
+                        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
                         const response = await fetch(endpoint, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
+                            signal: controller.signal,
                             body: JSON.stringify({
                                 contents: [{ role: "user", parts: [{ text: prompt }] }]
                             })
@@ -1527,10 +1532,14 @@
                             throw new Error("Gemini Request Failed");
                         }
                     } catch (error) {
-                        console.warn("API Error, falling back to random engine", error);
+                        console.warn("API Error or timeout, falling back to local engine", error);
                         action = calculateRandomAction(ai, currentActive);
+                    } finally {
+                        clearTimeout(timeoutId);
                     }
                 } else {
+                    // Brief visual beat only when running on the instant local engine
+                    await new Promise(r => setTimeout(r, 350));
                     action = calculateRandomAction(ai, currentActive);
                 }
 
@@ -1559,7 +1568,9 @@
                     if(action === 'raise' || action === 'all in') currentCallAmount = amt; 
                     logAction(ai, action, amt); playSound('chip'); 
                 }
-                updateUI(); seatEl.classList.remove('active'); await new Promise(r => setTimeout(r, 450)); 
+                updateUI(); 
+                seatEl.classList.remove('active'); 
+                await new Promise(r => setTimeout(r, 250)); 
             }
         }
         
