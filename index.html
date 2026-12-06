@@ -111,32 +111,79 @@
         .btn-connect { border: 1px solid var(--neon-cyan); color: var(--neon-cyan); padding: 15px; width: 100%; font-size: 1.2rem; }
         .btn-connect:hover { box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.2); }
 
-        /* TABLE SETUP MENU MODAL */
+        /* MAIN MENU / TABLE SETUP MODAL */
         #setup-modal {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             display: none; flex-direction: column; align-items: center; justify-content: center;
             background: radial-gradient(circle at center, rgba(17, 24, 39, 0.92) 0%, rgba(5, 5, 5, 0.98) 100%);
-            z-index: 1800; backdrop-filter: blur(10px); padding: 20px;
+            z-index: 1800; backdrop-filter: blur(10px); padding: 16px;
         }
         .setup-box {
-            background: var(--panel-bg); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 8px;
-            padding: 30px 40px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15), 0 20px 60px rgba(0,0,0,0.9);
+            background: var(--panel-bg); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 10px;
+            padding: 26px 36px; width: 100%; max-width: 650px; max-height: 96vh; overflow-y: auto;
+            box-shadow: 0 0 28px rgba(255, 255, 255, 0.16), 0 20px 60px rgba(0,0,0,0.9);
         }
         .setup-header {
             font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--neon-gold);
             letter-spacing: 5px; text-transform: uppercase; text-align: center;
-            border-bottom: 1px solid var(--border-dim); padding-bottom: 15px; margin: 0 0 24px 0;
+            border-bottom: 1px solid var(--border-dim); padding-bottom: 14px; margin: 0 0 20px 0;
         }
-        .setup-group { margin-bottom: 20px; }
+
+        /* 2-OPTION ACCORDION MENU */
+        .menu-option-block {
+            margin-bottom: 14px;
+            border: 1px solid var(--border-dim);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .menu-option-block.open-continue {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 18px rgba(0, 243, 255, 0.2);
+        }
+        .menu-option-block.open-new {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 18px rgba(0, 255, 102, 0.2);
+        }
+        .menu-accordion-btn {
+            width: 100%;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600;
+            letter-spacing: 3px; text-transform: uppercase;
+            transition: background 0.2s ease;
+        }
+        .menu-accordion-btn:hover { background: rgba(255, 255, 255, 0.04); }
+        .menu-accordion-btn.continue-btn { color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 243, 255, 0.4); }
+        .menu-accordion-btn.new-btn { color: var(--neon-green); text-shadow: 0 0 10px rgba(0, 255, 102, 0.4); }
+        .menu-chevron { font-size: 0.9rem; opacity: 0.85; transition: transform 0.25s ease; }
+        .menu-option-block.open-continue .menu-chevron,
+        .menu-option-block.open-new .menu-chevron { transform: rotate(180deg); }
+
+        .menu-dropdown-panel {
+            display: none;
+            padding: 16px 22px 20px 22px;
+            border-top: 1px solid var(--border-dim);
+            background: rgba(5, 5, 8, 0.7);
+        }
+        .menu-option-block.open-continue .menu-dropdown-panel,
+        .menu-option-block.open-new .menu-dropdown-panel {
+            display: block;
+        }
+
+        .setup-group { margin-bottom: 14px; }
         .setup-label {
-            display: block; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 500;
-            color: #cbd5e1; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+            display: block; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 500;
+            color: #cbd5e1; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;
         }
-        .player-count-row { display: flex; gap: 10px; }
+        .player-count-row { display: flex; gap: 8px; }
         .count-btn {
-            flex: 1; padding: 10px 0; background: #000; border: 1px solid var(--border-dim); border-radius: 6px;
-            color: #94a3b8; font-family: 'Rajdhani', sans-serif; font-size: 1.15rem; font-weight: 700;
+            flex: 1; padding: 8px 0; background: #000; border: 1px solid var(--border-dim); border-radius: 6px;
+            color: #94a3b8; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700;
             cursor: pointer; transition: 0.2s;
         }
         .count-btn:hover { border-color: var(--neon-cyan); color: white; }
@@ -145,39 +192,57 @@
             background: rgba(0, 243, 255, 0.12);
             box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
         }
-        .setup-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .setup-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
         .setup-select {
             width: 100%; background: #000; border: 1px solid var(--border-dim); border-radius: 6px;
-            color: white; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; padding: 10px 12px;
+            color: white; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; padding: 8px 10px;
             outline: none; cursor: pointer; transition: 0.2s;
         }
         .setup-select:focus, .setup-select:hover { border-color: var(--neon-cyan); }
+
+        /* FULL-HEIGHT AI ROSTER (NO SCROLLBAR) */
         .ai-roster-list {
-            display: flex; flex-direction: column; gap: 8px;
+            display: flex; flex-direction: column; gap: 6px;
             background: rgba(0,0,0,0.45); border: 1px solid var(--border-dim); border-radius: 6px;
-            padding: 12px; max-height: 240px; overflow-y: auto;
+            padding: 10px 12px;
         }
         .ai-roster-row {
-            display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 12px;
-            padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.06);
+            display: grid; grid-template-columns: 100px 1fr; align-items: center; gap: 10px;
+            padding-bottom: 6px; border-bottom: 1px dashed rgba(255,255,255,0.06);
         }
         .ai-roster-row:last-child { border-bottom: none; padding-bottom: 0; }
         .ai-roster-name {
-            font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px;
+            font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 2px;
             color: var(--neon-gold); text-transform: uppercase;
         }
-        .setup-actions { display: flex; gap: 14px; margin-top: 24px; }
+        .setup-actions { display: flex; gap: 12px; margin-top: 14px; }
 
         #game-screen { display: none; width: 100%; justify-content: center; }
         .master-layout { display: flex; gap: 40px; width: 100%; max-width: 1400px; margin-top: 3vh; align-items: stretch; justify-content: center; }
         .main-game-area { display: flex; flex-direction: column; align-items: center; gap: 60px; flex: 1; max-width: 950px; }
 
+        /* POKER TABLE WITH UNDER-TABLE AMBIENT NEON GLOW */
         .poker-table {
             position: relative; width: 100%; height: 450px; 
             background: transparent url('table_felt.png') no-repeat center center; 
             background-size: 100% 100%;
             border-radius: 225px; 
-            margin-top: 50px; 
+            margin-top: 50px;
+            isolation: isolate;
+        }
+        .poker-table::before {
+            content: '';
+            position: absolute;
+            inset: 6px 14px -8px 14px;
+            border-radius: 225px;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, rgba(0, 243, 255, 0.22) 35%, rgba(0, 243, 255, 0.45) 75%, transparent 100%);
+            box-shadow:
+                0 10px 45px 8px rgba(0, 243, 255, 0.38),
+                0 0 80px 18px rgba(0, 243, 255, 0.2),
+                0 18px 55px 6px rgba(255, 215, 0, 0.14);
+            filter: blur(10px);
+            pointer-events: none;
         }
 
         .seat { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translate(-50%, -50%); z-index: 10; transition: opacity 0.5s ease; }
@@ -306,31 +371,49 @@
             text-transform: uppercase; 
             letter-spacing: 2px; 
             background: transparent; 
-            transition: all 0.2s ease;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
             line-height: 1.2;
             min-height: 60px;
         }
 
-        .poker-btn:disabled { opacity: 0.25; cursor: not-allowed; border-color: #334155 !important; color: #64748b !important; box-shadow: none !important; }
+        .poker-btn:disabled { opacity: 0.25; cursor: not-allowed; border-color: #334155 !important; color: #64748b !important; box-shadow: none !important; transform: none !important; }
         
-        /* SUBTLE RESTING NEON GLOW ON ACTION BUTTONS */
+        /* HIGH-INTENSITY CONTINUOUS NEON GLOW + CLEAR HOVER ELEVATION */
         .btn-fold { 
-            border: 1px solid var(--neon-red); color: var(--neon-red); 
-            box-shadow: 0 0 10px rgba(255, 0, 60, 0.28), inset 0 0 6px rgba(255, 0, 60, 0.12);
+            border: 1.5px solid var(--neon-red); color: var(--neon-red); 
+            box-shadow: 0 0 14px rgba(255, 0, 60, 0.6), 0 0 28px rgba(255, 0, 60, 0.25), inset 0 0 10px rgba(255, 0, 60, 0.22);
+            text-shadow: 0 0 8px rgba(255, 0, 60, 0.5);
         }
-        .btn-fold:hover:not(:disabled) { box-shadow: 0 0 18px rgba(255, 51, 102, 0.5), inset 0 0 12px rgba(255, 51, 102, 0.25); }
+        .btn-fold:hover:not(:disabled) { 
+            transform: translateY(-6px);
+            background: rgba(255, 0, 60, 0.1);
+            box-shadow: 0 8px 22px rgba(255, 0, 60, 0.75), 0 0 36px rgba(255, 0, 60, 0.4), inset 0 0 14px rgba(255, 0, 60, 0.32); 
+        }
+        .btn-fold:active:not(:disabled) { transform: translateY(-2px); }
         
         .btn-call { 
-            border: 1px solid var(--neon-cyan); color: var(--neon-cyan); 
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.28), inset 0 0 6px rgba(0, 243, 255, 0.12);
+            border: 1.5px solid var(--neon-cyan); color: var(--neon-cyan); 
+            box-shadow: 0 0 14px rgba(0, 243, 255, 0.6), 0 0 28px rgba(0, 243, 255, 0.25), inset 0 0 10px rgba(0, 243, 255, 0.22);
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
         }
-        .btn-call:hover:not(:disabled) { box-shadow: 0 0 18px rgba(0, 243, 255, 0.5), inset 0 0 12px rgba(0, 243, 255, 0.25); }
+        .btn-call:hover:not(:disabled) { 
+            transform: translateY(-6px);
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 8px 22px rgba(0, 243, 255, 0.75), 0 0 36px rgba(0, 243, 255, 0.4), inset 0 0 14px rgba(0, 243, 255, 0.32); 
+        }
+        .btn-call:active:not(:disabled) { transform: translateY(-2px); }
         
         .btn-raise { 
-            border: 1px solid var(--neon-green); color: var(--neon-green); 
-            box-shadow: 0 0 10px rgba(0, 255, 102, 0.28), inset 0 0 6px rgba(0, 255, 102, 0.12);
+            border: 1.5px solid var(--neon-green); color: var(--neon-green); 
+            box-shadow: 0 0 14px rgba(0, 255, 102, 0.6), 0 0 28px rgba(0, 255, 102, 0.25), inset 0 0 10px rgba(0, 255, 102, 0.22);
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
         }
-        .btn-raise:hover:not(:disabled) { box-shadow: 0 0 18px rgba(0, 255, 102, 0.5), inset 0 0 12px rgba(0, 255, 102, 0.25); }
+        .btn-raise:hover:not(:disabled) { 
+            transform: translateY(-6px);
+            background: rgba(0, 255, 102, 0.1);
+            box-shadow: 0 8px 22px rgba(0, 255, 102, 0.75), 0 0 36px rgba(0, 255, 102, 0.4), inset 0 0 14px rgba(0, 255, 102, 0.32); 
+        }
+        .btn-raise:active:not(:disabled) { transform: translateY(-2px); }
 
         .bet-controls { display: flex; align-items: center; gap: 15px; }
         .bet-btn { background: transparent; border: 1px solid #475569; color: white; width: 32px; height: 32px; border-radius: 6px; font-size: 1.2rem; font-family: 'Inter', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; transition: 0.2s; }
@@ -403,55 +486,103 @@
         </div>
     </div>
 
-    <!-- DEDICATED TABLE SETUP MENU -->
+    <!-- 2-OPTION MAIN MENU / TABLE SETUP MODAL -->
     <div id="setup-modal">
         <div class="setup-box">
-            <h2 class="setup-header">Table Setup</h2>
+            <h2 class="setup-header">Vegas Pro Table Menu</h2>
 
-            <div class="setup-group">
-                <label class="setup-label">Number of Players (You + 3 to 8 AI)</label>
-                <div class="player-count-row" id="player-count-btns">
-                    <button class="count-btn" data-count="4">4</button>
-                    <button class="count-btn" data-count="5">5</button>
-                    <button class="count-btn" data-count="6">6</button>
-                    <button class="count-btn" data-count="7">7</button>
-                    <button class="count-btn" data-count="8">8</button>
-                    <button class="count-btn selected" data-count="9">9</button>
+            <!-- OPTION 1: CONTINUE GAME -->
+            <div class="menu-option-block" id="block-continue">
+                <button class="menu-accordion-btn continue-btn" id="toggle-continue">
+                    <span>CONTINUE GAME</span>
+                    <span class="menu-chevron">&#9660;</span>
+                </button>
+                <div class="menu-dropdown-panel">
+                    <div class="setup-grid-2">
+                        <div>
+                            <label class="setup-label" for="continue-buyin">AI Buy In Amount:</label>
+                            <select id="continue-buyin" class="setup-select">
+                                <option value="0">$1.5M</option>
+                                <option value="1">$5M</option>
+                                <option value="2">$10M</option>
+                                <option value="3">$25M</option>
+                                <option value="4">$50M</option>
+                                <option value="5">$100M</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="setup-label" for="continue-stakes">Stakes Amount (aka Blinds):</label>
+                            <select id="continue-stakes" class="setup-select">
+                                <option value="0">$50K / $100K</option>
+                                <option value="1">$100K / $200K</option>
+                                <option value="2">$250K / $500K</option>
+                                <option value="3">$500K / $1M</option>
+                                <option value="4">$1M / $2M</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setup-actions">
+                        <button id="btn-continue-play" class="poker-btn btn-call">RESUME TABLE</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="setup-grid-2">
-                <div>
-                    <label class="setup-label" for="setup-buyin">AI Buy In Amount:</label>
-                    <select id="setup-buyin" class="setup-select">
-                        <option value="0">$1.5M</option>
-                        <option value="1">$5M</option>
-                        <option value="2">$10M</option>
-                        <option value="3">$25M</option>
-                        <option value="4">$50M</option>
-                        <option value="5">$100M</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="setup-label" for="setup-stakes">Stakes Amount (aka Blinds):</label>
-                    <select id="setup-stakes" class="setup-select">
-                        <option value="0">$50K / $100K</option>
-                        <option value="1">$100K / $200K</option>
-                        <option value="2">$250K / $500K</option>
-                        <option value="3">$500K / $1M</option>
-                        <option value="4">$1M / $2M</option>
-                    </select>
+            <!-- OPTION 2: NEW GAME -->
+            <div class="menu-option-block" id="block-new">
+                <button class="menu-accordion-btn new-btn" id="toggle-new">
+                    <span>NEW GAME</span>
+                    <span class="menu-chevron">&#9660;</span>
+                </button>
+                <div class="menu-dropdown-panel">
+                    <div class="setup-group">
+                        <label class="setup-label">Number of Players (You + 3 to 8 AI)</label>
+                        <div class="player-count-row" id="player-count-btns">
+                            <button class="count-btn" data-count="4">4</button>
+                            <button class="count-btn" data-count="5">5</button>
+                            <button class="count-btn" data-count="6">6</button>
+                            <button class="count-btn" data-count="7">7</button>
+                            <button class="count-btn" data-count="8">8</button>
+                            <button class="count-btn selected" data-count="9">9</button>
+                        </div>
+                    </div>
+
+                    <div class="setup-grid-2">
+                        <div>
+                            <label class="setup-label" for="setup-buyin">AI Buy In Amount:</label>
+                            <select id="setup-buyin" class="setup-select">
+                                <option value="0">$1.5M</option>
+                                <option value="1">$5M</option>
+                                <option value="2">$10M</option>
+                                <option value="3">$25M</option>
+                                <option value="4">$50M</option>
+                                <option value="5">$100M</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="setup-label" for="setup-stakes">Stakes Amount (aka Blinds):</label>
+                            <select id="setup-stakes" class="setup-select">
+                                <option value="0">$50K / $100K</option>
+                                <option value="1">$100K / $200K</option>
+                                <option value="2">$250K / $500K</option>
+                                <option value="3">$500K / $1M</option>
+                                <option value="4">$1M / $2M</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setup-group">
+                        <label class="setup-label">AI Play Style Roster</label>
+                        <div class="ai-roster-list" id="setup-ai-roster"></div>
+                    </div>
+
+                    <div class="setup-actions">
+                        <button id="btn-setup-start" class="poker-btn btn-raise">START NEW GAME</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="setup-group">
-                <label class="setup-label">AI Play Style Roster</label>
-                <div class="ai-roster-list" id="setup-ai-roster"></div>
-            </div>
-
-            <div class="setup-actions">
-                <button id="btn-setup-cancel" class="poker-btn btn-fold" style="display: none;">CANCEL</button>
-                <button id="btn-setup-start" class="poker-btn btn-raise">DEAL / APPLY SETTINGS</button>
+            <div class="setup-actions" id="setup-cancel-wrap" style="display: none; margin-top: 12px;">
+                <button id="btn-setup-cancel" class="poker-btn btn-fold">CANCEL &amp; RETURN TO HAND</button>
             </div>
         </div>
     </div>
@@ -760,9 +891,11 @@
         const btnMinus = document.getElementById('btn-minus');
 
         // -----------------------------------------------------------
-        // TABLE SETUP MENU LOGIC
+        // 2-OPTION MAIN MENU / TABLE SETUP LOGIC
         // -----------------------------------------------------------
         let draftTotalPlayers = totalPlayers;
+        const blockContinue = document.getElementById('block-continue');
+        const blockNew = document.getElementById('block-new');
 
         function renderSetupRoster(count) {
             const container = document.getElementById('setup-ai-roster');
@@ -789,12 +922,34 @@
             document.querySelectorAll('.count-btn').forEach(btn => {
                 btn.classList.toggle('selected', parseInt(btn.dataset.count) === draftTotalPlayers);
             });
+            document.getElementById('continue-buyin').value = currentBuyinIdx;
+            document.getElementById('continue-stakes').value = currentStakesIdx;
             document.getElementById('setup-buyin').value = currentBuyinIdx;
             document.getElementById('setup-stakes').value = currentStakesIdx;
             renderSetupRoster(draftTotalPlayers);
-            document.getElementById('btn-setup-cancel').style.display = isMidGame ? 'flex' : 'none';
+
+            // Start with both dropdowns collapsed so user sees the clean 2-option screen
+            blockContinue.classList.remove('open-continue');
+            blockNew.classList.remove('open-new');
+
+            document.getElementById('setup-cancel-wrap').style.display = isMidGame ? 'flex' : 'none';
             document.getElementById('setup-modal').style.display = 'flex';
         }
+
+        // Accordion toggles
+        document.getElementById('toggle-continue').addEventListener('click', () => {
+            playSound('chip');
+            const isOpen = blockContinue.classList.contains('open-continue');
+            blockContinue.classList.toggle('open-continue', !isOpen);
+            blockNew.classList.remove('open-new');
+        });
+
+        document.getElementById('toggle-new').addEventListener('click', () => {
+            playSound('chip');
+            const isOpen = blockNew.classList.contains('open-new');
+            blockNew.classList.toggle('open-new', !isOpen);
+            blockContinue.classList.remove('open-continue');
+        });
 
         document.querySelectorAll('.count-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -815,32 +970,72 @@
             document.getElementById('setup-modal').style.display = 'none';
         });
 
-        document.getElementById('btn-setup-start').addEventListener('click', () => {
-            if (gameStarted && pot > 0) {
-                if (!confirm("Applying new table settings will start a fresh hand. Continue?")) return;
+        // CONTINUE GAME ACTION (keeps current cloud bankrolls & player roster)
+        document.getElementById('btn-continue-play').addEventListener('click', () => {
+            const newBuyinIdx = parseInt(document.getElementById('continue-buyin').value);
+            const newStakesIdx = parseInt(document.getElementById('continue-stakes').value);
+            const stakesChanged = newStakesIdx !== currentStakesIdx;
+
+            if (gameStarted && stakesChanged && pot > 0) {
+                if (!confirm("Changing stakes mid-hand will deal a fresh hand. Continue?")) return;
             }
 
-            // Save player count
+            currentBuyinIdx = newBuyinIdx;
+            currentStakesIdx = newStakesIdx;
+            document.getElementById('ui-blinds-dash').innerText = STAKES_TIERS[currentStakesIdx].label;
+
+            MASTER_AI_PLAYERS.forEach(ai => {
+                let seat = document.getElementById('seat-' + ai.toLowerCase());
+                if (seat) seat.style.display = AI_PLAYERS.includes(ai) ? 'flex' : 'none';
+            });
+
+            document.getElementById('setup-modal').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'flex';
+            document.getElementById('rebuy-toggle').style.display = 'block';
+            document.getElementById('setup-toggle').style.display = 'block';
+
+            playSound('chip');
+
+            if (!gameStarted) {
+                gameStarted = true;
+                startNewHand();
+            } else if (stakesChanged) {
+                if (pot > 0) {
+                    startNewHand();
+                } else {
+                    currentCallAmount = STAKES_TIERS[currentStakesIdx].bigBlind;
+                    customRaiseAmount = STAKES_TIERS[currentStakesIdx].bigBlind;
+                    updateUI();
+                }
+            }
+        });
+
+        // NEW GAME ACTION (applies new player count, buy-in, stakes, and AI styles)
+        document.getElementById('btn-setup-start').addEventListener('click', () => {
+            if (gameStarted && pot > 0) {
+                if (!confirm("Starting a new game will reset AI stacks to the chosen Buy-In and deal a fresh hand. Continue?")) return;
+            }
+
             totalPlayers = draftTotalPlayers;
             AI_PLAYERS = MASTER_AI_PLAYERS.slice(0, totalPlayers - 1);
             ALL_SEATS = ['YOU', ...AI_PLAYERS];
 
-            // Save Buy-In & Stakes
             currentBuyinIdx = parseInt(document.getElementById('setup-buyin').value);
             currentStakesIdx = parseInt(document.getElementById('setup-stakes').value);
             document.getElementById('ui-blinds-dash').innerText = STAKES_TIERS[currentStakesIdx].label;
 
-            // Save dynamic AI styles
             document.querySelectorAll('.ai-style-select').forEach(sel => {
                 aiStyles[sel.dataset.ai] = sel.value;
             });
 
-            // Hide unseated AI seats on the table
+            // Reset seated AI bankrolls to the selected Buy-In amount
+            const buyinAmt = BUYIN_TIERS[currentBuyinIdx].amount;
+            AI_PLAYERS.forEach(ai => { aiBankrolls[ai] = buyinAmt; });
+            saveGameStateToCloud();
+
             MASTER_AI_PLAYERS.forEach(ai => {
                 let seat = document.getElementById('seat-' + ai.toLowerCase());
-                if (seat) {
-                    seat.style.display = AI_PLAYERS.includes(ai) ? 'flex' : 'none';
-                }
+                if (seat) seat.style.display = AI_PLAYERS.includes(ai) ? 'flex' : 'none';
             });
 
             document.getElementById('setup-modal').style.display = 'none';
